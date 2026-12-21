@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
+from . import commerce
 from .auth import create_token, current_user, passwords
 from .db import SessionLocal
 from .models import Restaurant, User
@@ -114,3 +115,22 @@ def update_profile(body: Profile, user: User = Depends(current_user)):
         for key, value in profile_fields(db, body).items():
             setattr(row, key, value)
     return public(row)
+
+
+@app.get("/api/restaurants")
+def search_restaurants(query: str | None = None, cuisine: str | None = None,
+                       veg_only: bool = False, max_price: int | None = None,
+                       min_rating: float | None = None, min_spice: int | None = None,
+                       max_eta: int | None = None, user: User = Depends(current_user)):
+    with SessionLocal() as db:
+        return commerce.search(db, user, query, cuisine, veg_only, max_price,
+                               min_rating, min_spice, max_eta)
+
+
+@app.get("/api/restaurants/{restaurant_id}/menu")
+def get_menu(restaurant_id: str, user: User = Depends(current_user)):
+    with SessionLocal() as db:
+        result = commerce.menu(db, user, restaurant_id)
+    if not result:
+        raise HTTPException(404, "Restaurant not found in your city")
+    return result
