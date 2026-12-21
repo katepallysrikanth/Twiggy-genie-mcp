@@ -1,12 +1,13 @@
 import secrets
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from . import commerce
+from . import commerce, orders
 from .auth import create_token, current_user, passwords
 from .db import SessionLocal
 from .models import Restaurant, User
@@ -134,3 +135,54 @@ def get_menu(restaurant_id: str, user: User = Depends(current_user)):
     if not result:
         raise HTTPException(404, "Restaurant not found in your city")
     return result
+
+
+@app.exception_handler(orders.RuleError)
+def rule_error(request: Request, error: orders.RuleError):
+    return JSONResponse({"detail": str(error)}, status_code=409)
+
+
+class CartChange(BaseModel):
+    dish_id: str
+    quantity: int = 1
+
+
+class PlaceOrder(BaseModel):
+    confirmation_id: str
+    confirm_high_value: bool = False
+
+
+def run(action, user, *args):
+    """One database transaction: all changes save, or none do."""
+    with SessionLocal.begin() as db:
+        return action(db, user, *args)
+
+
+@app.get("/api/cart")
+def view_cart(user: User = Depends(current_user)):
+    return run(orders.view_cart, user)
+
+
+@app.post("/api/cart")
+def add_to_cart(body: CartChange, user: User = Depends(current_user)):
+    return run(orders.add_to_cart, user, body.dish_id, body.quantity)
+
+
+@app.post("/api/orders/preview")
+def preview_order(user: User = Depends(current_user)):
+    return run(orders.preview_order, user)
+
+
+@app.post("/api/orders")
+def place_order(body: PlaceOrder, user: User = Depends(current_user)):
+    return run(orders.place_order, user, body.confirmation_id, body.confirm_high_value)
+
+
+@app.get("/api/orders/{order_id}")
+def track_order(order_id: int, user: User = Depends(current_user)):
+    return run(orders.track_order, user, order_id)
+
+
+@app.post("/api/orders/{order_id}/cancel")
+def cancel_order(order_id: int, user: User = Depends(current_user)):
+    return run(orders.cancel_order, user, order_id)
