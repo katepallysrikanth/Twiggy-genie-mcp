@@ -16,7 +16,7 @@ DIET_TYPES = {"veg": {"veg"}, "jain": {"veg"}, "eggetarian": {"veg", "egg"},
 def is_open(r: Restaurant, now: datetime | None = None) -> bool:
     if not r.is_open:
         return False
-    if os.getenv("IGNORE_HOURS") == "1":  # for local testing only
+    if os.getenv("ENFORCE_HOURS") != "1":  # default: trust the dataset's is_open flag
         return True
     start, end = r.open_hours.split("-")
     time = (now or datetime.now(IST)).astimezone(IST).strftime("%H:%M")

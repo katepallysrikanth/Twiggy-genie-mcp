@@ -20,7 +20,7 @@ YES = re.compile(r"(yes|yes please|yeah|yep|confirm|confirm order|place it|place
 PROMPT = """You are Genie, Twiggy's food ordering assistant. Reply briefly. Use English unless the user writes in Hindi or Hinglish.
 - Ask ONE question only if the request has no usable filter (like "something nice"). If it has a diet, spice, price, time or cuisine, search and act. Never ask which cuisine or dish to pick.
 - Get dish ids and prices from tools. Never invent them.
-- "query" only matches dish NAMES (like paneer or biryani). For "spicy" use min_spice=3 (scale 0-4). For "in 30 minutes" use max_eta=30.
+- "query" only matches dish NAMES (like paneer or biryani). For "spicy" use min_spice=3 (scale 0-5). For "in 30 minutes" use max_eta=30.
 - If a search finds nothing, relax one filter and try once more before asking the user.
 - After a good search, pick the best match (highest rating, within budget) and add_to_cart quantity 1. Then call preview_order so the user can say yes or ask for changes.
 - For "make it two" or "swap", change the cart with add_to_cart (negative quantity removes), then call preview_order again.
@@ -41,7 +41,8 @@ class Chat(BaseModel):
 async def llm(messages, tools):
     """Stream from Groq. Yields ('text', piece), then ('message', full message)."""
     body = {"model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), "messages": messages,
-            "tools": tools, "temperature": 0.2, "stream": True}
+            "tools": tools, "temperature": 0.2, "stream": True,
+            "stream_options": {"include_usage": True}}
     headers = {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]}
     text, calls = "", {}
     async with httpx.AsyncClient(timeout=60) as client:
@@ -51,7 +52,11 @@ async def llm(messages, tools):
             async for line in response.aiter_lines():
                 if not line.startswith("data: ") or line == "data: [DONE]":
                     continue
-                choices = json.loads(line[6:]).get("choices")
+                chunk = json.loads(line[6:])
+                usage = chunk.get("usage") or (chunk.get("x_groq") or {}).get("usage")
+                if usage:
+                    yield "usage", usage
+                choices = chunk.get("choices")
                 if not choices:
                     continue
                 delta = choices[0]["delta"]
@@ -118,6 +123,10 @@ async def answer(mcp, user, state, message):
         async for kind, value in llm([system, *history, REMINDER], tools):
             if kind == "text":
                 yield {"type": "text", "text": value}
+            elif kind == "usage":
+                total = state.setdefault("usage", {"prompt": 0, "completion": 0})
+                total["prompt"] += value.get("prompt_tokens", 0)
+                total["completion"] += value.get("completion_tokens", 0)
             else:
                 reply = value
         history.append(reply)
@@ -171,6 +180,12 @@ async def chat(body: Chat, request: Request, user: User = Depends(current_user))
             yield f"data: {json.dumps({'type': 'text', 'text': 'Something went wrong. Please try again in a minute.'})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream")
+
+
+@router.get("/api/usage")
+def usage(user: User = Depends(current_user)):
+    """Token totals for this user's chats (used by the eval script)."""
+    return sessions.get(user.id, {}).get("usage", {})
 
 
 @router.get("/")
