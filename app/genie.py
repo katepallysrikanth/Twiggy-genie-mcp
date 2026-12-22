@@ -1,4 +1,5 @@
 """Genie: the chat agent. It only touches food data through the MCP tools."""
+import asyncio
 import json
 import os
 import re
@@ -16,6 +17,8 @@ from .models import User
 
 router = APIRouter()
 sessions = {}  # user id -> chat history and pending preview (lost on restart)
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]  # fallback order
 YES = re.compile(r"(yes|yes please|yeah|yep|confirm|confirm order|place it|place the order|haan)[\s.!]*", re.I)
 PROMPT = """You are Genie, Twiggy's food ordering assistant. Reply briefly. Use English unless the user writes in Hindi or Hinglish.
 - Ask ONE question only if the request has no usable filter (like "something nice"). If it has a diet, spice, price, time or cuisine, search and act. Never ask which cuisine or dish to pick.
@@ -38,17 +41,40 @@ class Chat(BaseModel):
     message: str = Field(min_length=1, max_length=500)
 
 
+async def open_stream(client, body, headers):
+    """Open a Groq stream, moving to the next model when one is rate limited.
+    Only the LLM request is repeated here, never a tool call."""
+    models = dict.fromkeys([os.getenv("GROQ_MODEL") or MODELS[0], *MODELS])
+    for attempt in range(2):
+        waits = []
+        for model in models:
+            request = client.build_request("POST", GROQ_URL, json={**body, "model": model},
+                                           headers=headers)
+            response = await client.send(request, stream=True)
+            if not response.is_error:
+                print("groq model:", model)
+                return response
+            await response.aread()
+            print("groq error:", model, response.status_code,
+                  response.headers.get("retry-after"), response.text)
+            if response.status_code not in (413, 429):
+                response.raise_for_status()
+            waits.append(float(response.headers.get("retry-after") or 60))
+        if attempt or min(waits) > 30:  # probably a daily limit, waiting will not help
+            break
+        await asyncio.sleep(min(waits))
+    response.raise_for_status()
+
+
 async def llm(messages, tools):
     """Stream from Groq. Yields ('text', piece), then ('message', full message)."""
-    body = {"model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), "messages": messages,
-            "tools": tools, "temperature": 0.2, "stream": True,
+    body = {"messages": messages, "tools": tools, "temperature": 0.2, "stream": True,
             "stream_options": {"include_usage": True}}
     headers = {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]}
     text, calls = "", {}
     async with httpx.AsyncClient(timeout=60) as client:
-        async with client.stream("POST", "https://api.groq.com/openai/v1/chat/completions",
-                                 json=body, headers=headers) as response:
-            response.raise_for_status()
+        response = await open_stream(client, body, headers)
+        try:
             async for line in response.aiter_lines():
                 if not line.startswith("data: ") or line == "data: [DONE]":
                     continue
@@ -70,6 +96,8 @@ async def llm(messages, tools):
                     function = part.get("function") or {}
                     call["function"]["name"] += function.get("name") or ""
                     call["function"]["arguments"] += function.get("arguments") or ""
+        finally:
+            await response.aclose()
     message = {"role": "assistant", "content": text}
     if calls:
         message["tool_calls"] = list(calls.values())
