@@ -154,7 +154,7 @@ async def chat(body: Chat, request: Request, user: User = Depends(current_user))
     starts = [i for i, m in enumerate(state["history"]) if m["role"] == "user"]
     if len(starts) > 6:
         del state["history"][:starts[-6]]
-    url = os.getenv("MCP_URL") or str(request.base_url) + "mcp"
+    url = os.getenv("MCP_URL") or f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
     headers = {"Authorization": "Bearer " + create_token(user.id)}
 
     async def events():
