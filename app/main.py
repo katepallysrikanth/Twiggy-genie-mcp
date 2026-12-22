@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from . import commerce, orders
+from . import commerce, genie, orders
 from .auth import create_token, current_user, passwords
 from .db import SessionLocal
 from .mcp_server import RequireToken, http_app, mcp
@@ -25,6 +25,7 @@ async def lifespan(app):
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
 app.router.routes.extend(http_app.routes)  # adds /mcp
 app.add_middleware(RequireToken)
+app.include_router(genie.router)
 
 ALLERGENS = {"dairy", "gluten", "soy", "peanut", "tree_nut", "egg", "shellfish"}
 ALIASES = {"peanuts": "peanut", "tree_nuts": "tree_nut", "eggs": "egg"}
