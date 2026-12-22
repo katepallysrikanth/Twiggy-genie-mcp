@@ -45,11 +45,13 @@ async def open_stream(client, body, headers):
     """Open a Groq stream, moving to the next model when one is rate limited.
     Only the LLM request is repeated here, never a tool call."""
     models = dict.fromkeys([os.getenv("GROQ_MODEL") or MODELS[0], *MODELS])
-    for attempt in range(2):
+    for attempt in range(4):
         waits = []
         for model in models:
-            request = client.build_request("POST", GROQ_URL, json={**body, "model": model},
-                                           headers=headers)
+            payload = {**body, "model": model}
+            if "gpt-oss" in model:
+                payload["reasoning_effort"] = "low"  # fewer tokens per call
+            request = client.build_request("POST", GROQ_URL, json=payload, headers=headers)
             response = await client.send(request, stream=True)
             if not response.is_error:
                 print("groq model:", model)
@@ -60,7 +62,7 @@ async def open_stream(client, body, headers):
             if response.status_code not in (413, 429):
                 response.raise_for_status()
             waits.append(float(response.headers.get("retry-after") or 60))
-        if attempt or min(waits) > 30:  # probably a daily limit, waiting will not help
+        if attempt == 3 or min(waits) > 65:  # longer than a per-minute limit
             break
         await asyncio.sleep(min(waits))
     response.raise_for_status()
@@ -110,7 +112,8 @@ async def call_tool(mcp, name, args):
         return False, {"error": result.content[0].text}
     data = result.structured_content
     if name == "search_restaurants":  # keep the prompt small
-        data = {"restaurants": data["restaurants"][:5]}
+        data = {"restaurants": [{k: v for k, v in r.items() if k != "description"}
+                                for r in data["restaurants"][:3]]}
     return True, data
 
 
@@ -172,7 +175,7 @@ async def answer(mcp, user, state, message):
             except json.JSONDecodeError:
                 args, ok, data = {}, False, {"error": "Arguments were not valid JSON"}
             yield {"type": "tool", "name": name, "args": args, "ok": ok}
-            history.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(data)})
+            history.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(data, separators=(",", ":"))})
             if name == "preview_order" and ok:
                 preview = data
             elif name == "add_to_cart" and ok:
