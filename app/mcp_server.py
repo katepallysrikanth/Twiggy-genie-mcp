@@ -89,8 +89,8 @@ def search_restaurants(ctx: Context, query: str | None = None, cuisine: str | No
                        min_rating: float | None = None, min_spice: int | None = None,
                        max_eta: int | None = None) -> SearchOut:
         """Search open restaurants in the user's city. query matches dish NAMES only
-    (e.g. paneer). min_spice is 0-4 (spicy = 3 or more). max_eta is delivery
-    minutes. Results are already filtered for the user's diet and allergens."""
+        (e.g. paneer). min_spice is 0-4 (spicy = 3 or more). max_eta is delivery
+        minutes. Results are already filtered for the user's diet and allergens."""
         found = run(ctx, commerce.search, query, cuisine, veg_only, max_price,
                 min_rating, min_spice, max_eta)
         return SearchOut(restaurants=found)

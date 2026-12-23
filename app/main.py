@@ -1,5 +1,4 @@
 import secrets
-from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -8,24 +7,12 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from . import commerce, genie, orders
+from . import commerce, orders
 from .auth import create_token, current_user, passwords
 from .db import SessionLocal
-from .mcp_server import RequireToken, http_app, mcp
 from .models import Restaurant, User
 
-
-
-@asynccontextmanager
-async def lifespan(app):
-    async with mcp.session_manager.run():
-        yield
-
-
-app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
-app.router.routes.extend(http_app.routes)  # adds /mcp
-app.add_middleware(RequireToken)
-app.include_router(genie.router)
+app = FastAPI(title="Twiggy Commerce API")
 
 ALLERGENS = {"dairy", "gluten", "soy", "peanut", "tree_nut", "egg", "shellfish"}
 ALIASES = {"peanuts": "peanut", "tree_nuts": "tree_nut", "eggs": "egg"}
