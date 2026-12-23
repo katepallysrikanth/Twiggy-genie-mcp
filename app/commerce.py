@@ -18,7 +18,7 @@ def is_open(r: Restaurant, now: datetime | None = None) -> bool:
         return False
     if os.getenv("ENFORCE_HOURS") != "1":  # default: trust the dataset's is_open flag
         return True
-    start, end = (t.strip().zfill(5) for t in r.open_hours.split("-"))
+    start, end = r.open_hours.split("-")
     time = (now or datetime.now(IST)).astimezone(IST).strftime("%H:%M")
     if start < end:
         return start <= time < end
@@ -34,18 +34,13 @@ def travel_minutes(user: User, r: Restaurant) -> int:
     return math.ceil(km / SPEED_KMPH * 60)
 
 
-def normalise(allergens) -> set[str]:
-    """So that "Peanuts" in a profile matches "peanut" on a dish."""
-    return {a.strip().lower().rstrip("s") for a in allergens}
-
-
 def is_safe(user: User, dish: Dish) -> bool:
     """Diet and allergen guardrail."""
     if dish.veg_type not in DIET_TYPES[user.diet]:
         return False
     if user.diet == "jain" and not dish.jain_friendly:
         return False
-    return not normalise(dish.allergens) & normalise(user.allergens)
+    return not set(dish.allergens) & set(user.allergens)
 
 
 def dish_view(dish: Dish, travel: int) -> dict:
@@ -62,7 +57,7 @@ def restaurant_view(r: Restaurant, travel: int) -> dict:
 
 
 def search(db, user: User, query=None, cuisine=None, veg_only=False, max_price=None,
-           min_rating=None, min_spice=None, max_eta=None, limit=5) -> list[dict]:
+           min_rating=None, min_spice=None, max_eta=None, limit=10) -> list[dict]:
     stmt = (select(Restaurant, Dish).join(Dish, Dish.restaurant_id == Restaurant.id)
             .where(Restaurant.city == user.city))
     if cuisine:
