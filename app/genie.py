@@ -21,11 +21,12 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]  # fallback order, check Groq's model list
 YES = re.compile(r"(yes|yes please|yeah|yep|confirm|confirm order|place it|place the order|haan)[\s.!]*", re.I)
 PROMPT = """You are Genie, Twiggy's food ordering assistant. Reply briefly. Use English unless the user writes in Hindi or Hinglish.
-- Ask ONE question only if the request has no usable filter (like "something nice"). If it has a diet, spice, price, time or cuisine, search and act. Never ask which cuisine or dish to pick.
+- Ask ONE question only if the request has no usable filter, like "something nice". A meal (lunch, dinner, dessert), a style (light, spicy, healthy), a diet, a price, a time or a cuisine is enough: search and act. Never ask which cuisine or dish to pick.
 - Get dish ids and prices from tools. Never invent them.
-- "query" only matches dish NAMES (like paneer or biryani). For "spicy" use min_spice=3 (scale 0-5). For "in 30 minutes" use max_eta=30.
+- "query" holds only food words (paneer, chicken biryani, dessert, Chinese, a restaurant name). Never put diet, allergy, meal (lunch) or price words in it: the user's diet and allergens are applied automatically. For "spicy" use min_spice=3 (scale 0-5). For "in 30 minutes" use max_eta=30. For "under 300" use max_price=300.
+- Use the quantity the user states ("10 biryanis" means 10, "for two" means 2); otherwise 1.
 - If a search finds nothing, relax one filter and try once more before asking the user.
-- After a good search, pick the best match (highest rating, within budget) and add_to_cart. Quantity is 1, but "for two" means 2. Then call preview_order so the user can say yes or ask for changes.
+- After a good search, pick the best match (highest rating, within budget) and add_to_cart. Then call preview_order so the user can say yes or ask for changes.
 - For "make it two" or "swap", change the cart with add_to_cart (negative quantity removes), then call preview_order again.
 - If the user wants to change the cart (make it two, swap, remove) but the cart is empty, ask what they want to order. Do not guess.
 - The app places the order after the user says yes. You cannot place orders.
@@ -157,6 +158,7 @@ async def answer(mcp, user, state, message):
         diet=user.diet, allergens=user.allergens or "none", budget=user.budget,
         cart="Current cart: " + (items or "empty"))}
 
+    changed = False  # did this turn change the cart?
     for _ in range(6):
         async for kind, value in llm([system, *history, REMINDER], tools):
             if kind == "text":
@@ -169,6 +171,15 @@ async def answer(mcp, user, state, message):
                 reply = value
         history.append(reply)
         if not reply.get("tool_calls"):
+            if changed:  # the cart changed but the model never showed it: show it in code
+                ok, data = await call_tool(mcp, "preview_order", {})
+                yield {"type": "tool", "name": "preview_order", "args": {}, "ok": ok}
+                if ok:
+                    state["pending"] = data
+                    yield say(preview_text(data))
+            elif not reply["content"].strip():
+                yield say("I couldn't find that for your diet and allergens. "
+                          "Tell me another dish, cuisine or budget and I'll search again.")
             return
         preview = None
         for call in reply["tool_calls"]:
@@ -187,8 +198,9 @@ async def answer(mcp, user, state, message):
             if name == "preview_order" and ok:
                 preview = data
             elif name == "add_to_cart" and ok:
-                preview = None  # cart changed, the preview is stale
+                preview, changed = None, True  # cart changed, the preview is stale
         if preview:
+            changed = False
             state["pending"] = preview
             yield say(preview_text(preview))
             return

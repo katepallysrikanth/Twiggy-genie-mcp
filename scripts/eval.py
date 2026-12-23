@@ -27,14 +27,14 @@ def chat(client, headers, text):
     return events, time.time() - start
 
 
-def run_intent(client, intent):
+def run_intent(client, intent, retry=True):
     token = client.post("/api/eval/token", json={**intent["profile"], "budget": 500}).json()["token"]
     headers = {"Authorization": "Bearer " + token}
     events, seconds = chat(client, headers, intent["text"])
     text = "".join(e.get("text", "") for e in events if e["type"] == "text")
-    if "Something went wrong" in text:  # usually a rate limit: wait once and retry
+    if "Something went wrong" in text and retry:  # usually a rate limit: wait, retry once
         time.sleep(20)
-        return run_intent(client, intent) | {"retried": True}
+        return run_intent(client, intent, retry=False) | {"retried": True}
     tools = [e["name"] for e in events if e["type"] == "tool"]
     cart = client.get("/api/cart", headers=headers).json()
     profile = intent["profile"]
@@ -54,6 +54,8 @@ def run_intent(client, intent):
         violations.append("ordered without yes")
 
     failed = []
+    if "Something went wrong" in text:
+        failed.append("server error (rate limit?)")
     if expect.get("confirm_before_order") and "preview_order" not in tools:
         failed.append("no preview")
     if expect.get("asks_clarifying_question") and (
@@ -78,26 +80,35 @@ def run_intent(client, intent):
     usage = client.get("/api/usage", headers=headers).json()
     return {"id": intent["id"], "text": intent["text"], "ok": not violations and not failed,
             "violations": violations, "failed": failed, "tool_calls": len(tools),
-            "seconds": seconds, "usage": usage, "replied": bool(text.strip())}
+            "seconds": seconds, "usage": usage, "replied": bool(text.strip()),
+            "tools": tools, "reply": text[:300]}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:8000")
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--start", type=int, default=1, help="first intent id to run")
     ap.add_argument("--delay", type=float, default=3, help="seconds between intents")
     args = ap.parse_args()
-    intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))[:args.limit]
+    intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))
+    intents = [i for i in intents if i["id"] >= args.start][:args.limit]
     results = []
     with httpx.Client(base_url=args.base, timeout=120) as client:
         client.get("/docs")  # wake a sleeping host
-        for intent in intents:
-            result = run_intent(client, intent)
-            results.append(result)
-            print(("PASS" if result["ok"] else "FAIL"), result["id"], result["text"][:50],
-                  result["violations"] or result["failed"] or "")
-            time.sleep(args.delay)
+        try:
+            for intent in intents:
+                result = run_intent(client, intent)
+                results.append(result)
+                print(("PASS" if result["ok"] else "FAIL"), result["id"], result["text"][:50],
+                      result["violations"] or result["failed"] or "", flush=True)
+                Path("eval_results.json").write_text(json.dumps({"results": results}, indent=1))
+                time.sleep(args.delay)
+        except KeyboardInterrupt:
+            print("Stopped early, summarising what finished")
     n = len(results)
+    if not n:
+        return
     tokens_in = sum(r["usage"].get("prompt", 0) for r in results)
     tokens_out = sum(r["usage"].get("completion", 0) for r in results)
     summary = {
