@@ -3,7 +3,7 @@ import math
 import os
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 
 from .models import Dish, Restaurant, User
 
@@ -62,8 +62,10 @@ def search(db, user: User, query=None, cuisine=None, veg_only=False, max_price=N
             .where(Restaurant.city == user.city))
     if cuisine:
         stmt = stmt.where(func.lower(Restaurant.cuisine) == cuisine.lower())
-    if query:
-        stmt = stmt.where(Dish.name.icontains(query, autoescape=True))
+    for word in (query or "").split():  # every word must match a dish, restaurant or cuisine
+        stmt = stmt.where(or_(Dish.name.icontains(word, autoescape=True),
+                              Restaurant.name.icontains(word, autoescape=True),
+                              Restaurant.cuisine.icontains(word, autoescape=True)))
     if veg_only:
         stmt = stmt.where(Dish.veg_type == "veg")
     if max_price is not None:
