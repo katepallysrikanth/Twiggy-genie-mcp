@@ -63,6 +63,8 @@ def search(db, user: User, query=None, cuisine=None, veg_only=False, max_price=N
     if cuisine:
         stmt = stmt.where(func.lower(Restaurant.cuisine) == cuisine.lower())
     for word in (query or "").split():  # every word must match a dish, restaurant or cuisine
+        if len(word) > 3 and word.lower().endswith("s"):
+            word = word[:-1]  # so "biryanis" also matches "Biryani"
         stmt = stmt.where(or_(Dish.name.icontains(word, autoescape=True),
                               Restaurant.name.icontains(word, autoescape=True),
                               Restaurant.cuisine.icontains(word, autoescape=True)))
