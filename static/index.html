@@ -100,13 +100,20 @@ async function restaurants(){
  }catch(e){box.replaceChildren(h('p',{},e.message))}}
 $('#go').onclick=restaurants;$('#back').onclick=restaurants;
 
+const dishRow=d=>h('div',{class:'dish'},h('div',{class:'dot '+d.veg_type}),
+ h('div',{class:'grow'},h('b',{},d.name),h('div',{class:'meta'},(d.spice_level?'🌶️'.repeat(Math.min(d.spice_level,5)):'Mild')+` · ⭐${d.rating} · ${d.eta_minutes} min`),
+  h('div',{},...d.allergens.map(a=>h('span',{class:'chip'},a)))),
+ h('div',{class:'buy'},h('b',{},'₹'+d.price),h('button',{onclick:()=>add(d.dish_id,1)},'Add')));
+
 async function menu(id){
  const box=$('#browse');box.className='';box.replaceChildren(h('p',{},'Loading menu...'));$('#filters').hidden=true;$('#back').hidden=false;
  try{const m=await api(`/api/restaurants/${id}/menu`);$('#browseTitle').textContent=`${m.name} · ${m.cuisine} · ⭐${m.rating}`;
-  box.replaceChildren(...(m.dishes.length?m.dishes.map(d=>h('div',{class:'dish'},h('div',{class:'dot '+d.veg_type}),
-   h('div',{class:'grow'},h('b',{},d.name),h('div',{class:'meta'},(d.spice_level?'🌶️'.repeat(Math.min(d.spice_level,5)):'Mild')+` · ⭐${d.rating} · ${d.eta_minutes} min`),
-    h('div',{},...d.allergens.map(a=>h('span',{class:'chip'},a)))),
-   h('div',{class:'buy'},h('b',{},'₹'+d.price),h('button',{onclick:()=>add(d.dish_id,1)},'Add')))):[h('p',{},'No dishes here are safe for your diet and allergens.')]))
+  const draw=()=>{const lim=+limit.value||Infinity;const list=m.dishes.filter(d=>d.price<=lim);
+   rows.replaceChildren(...(list.length?list.map(dishRow):[h('p',{},m.dishes.length?'No dishes in this price range.':'No dishes here are safe for your diet and allergens.')]));
+   count.textContent=`${list.length} of ${m.dishes.length} dishes`};
+  const limit=h('input',{type:'number',placeholder:'Max ₹',style:'width:100px',oninput:()=>draw()});limit.value=$('#maxp').value;
+  const count=h('span',{class:'meta'});const rows=h('div');
+  box.replaceChildren(h('div',{class:'filters'},limit,count),rows);draw();
  }catch(e){box.replaceChildren(h('p',{},e.message))}}
 
 async function add(dish_id,quantity){try{await api('/api/cart',{method:'POST',body:{dish_id,quantity}});cart();if(quantity>0)toast('Added to cart')}catch(e){toast(e.message)}}
