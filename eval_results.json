@@ -1,0 +1,771 @@
+{
+ "summary": {
+  "intents": 40,
+  "task_success": "37/40",
+  "constraint_violations": 0,
+  "avg_tool_calls": 2.12,
+  "avg_latency_s": 2.03,
+  "tokens_in_out": [
+   251240,
+   14116
+  ],
+  "est_cost_usd_total": 0.0462,
+  "est_cost_usd_per_intent": 0.00115
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 5,
+   "seconds": 5.213033437728882,
+   "usage": {
+    "prompt": 12388,
+    "completion": 580
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Mysore Masala Dosa (Regular) = \u20b9272\nTotal: \u20b9272\nSay yes to place it."
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 5,
+   "seconds": 3.430110454559326,
+   "usage": {
+    "prompt": 12568,
+    "completion": 716
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Sprouts Chaat = \u20b9405\nTotal: \u20b9405\nSay yes to place it."
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9620225429534912,
+   "usage": {
+    "prompt": 1830,
+    "completion": 148
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, I can\u2019t find a suitable dish with that request. What type of meal would you like instead?"
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.1115028858184814,
+   "usage": {
+    "prompt": 1818,
+    "completion": 140
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "What kind of meal are you looking for\u2014lunch, dinner, or dessert?"
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "ok": false,
+   "violations": [],
+   "failed": [
+    "cart only 0"
+   ],
+   "tool_calls": 3,
+   "seconds": 2.9611799716949463,
+   "usage": {
+    "prompt": 7854,
+    "completion": 558
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I\u2019m sorry, I couldn\u2019t find any vegetarian paneer biryani options within your budget. Would you like to try a different dish or adjust any preferences?"
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 2,
+   "seconds": 2.2720632553100586,
+   "usage": {
+    "prompt": 5746,
+    "completion": 396
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I\u2019m sorry, I couldn\u2019t find any \u201cSpice\u202fHouse\u202f7\u201d restaurants nearby. Could you tell me a bit more about what you\u2019d like\u2014like a specific dish type, cuisine, or meal?"
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 2.393930196762085,
+   "usage": {
+    "prompt": 8382,
+    "completion": 420
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Idli Sambar (Combo) = \u20b9343\nTotal: \u20b9343\nSay yes to place it."
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 1.987539291381836,
+   "usage": {
+    "prompt": 8424,
+    "completion": 422
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani = \u20b9462\nTotal: \u20b9462\nSay yes to place it."
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9737436771392822,
+   "usage": {
+    "prompt": 1832,
+    "completion": 108
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 2,
+   "seconds": 2.0627808570861816,
+   "usage": {
+    "prompt": 5874,
+    "completion": 484
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I\u2019m not finding any suitable Chinese options right now. Could you tell me a bit more\u2014perhaps a specific dish or a different cuisine you\u2019d like?"
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9946708679199219,
+   "usage": {
+    "prompt": 1820,
+    "completion": 76
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to order?"
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.8454983234405518,
+   "usage": {
+    "prompt": 1826,
+    "completion": 128
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because of your egg allergy. Would you like a similar non\u2011egg fried rice dish instead?"
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 2.0826621055603027,
+   "usage": {
+    "prompt": 8362,
+    "completion": 420
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Fruit Custard = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.4307377338409424,
+   "usage": {
+    "prompt": 12894,
+    "completion": 982
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "ok": false,
+   "violations": [],
+   "failed": [
+    "no preview"
+   ],
+   "tool_calls": 3,
+   "seconds": 2.6746671199798584,
+   "usage": {
+    "prompt": 12178,
+    "completion": 698
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn\u2019t find a chicken biryani within your budget. What chicken dish would you like instead?"
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.2336604595184326,
+   "usage": {
+    "prompt": 1832,
+    "completion": 108
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 4,
+   "seconds": 3.412307024002075,
+   "usage": {
+    "prompt": 10410,
+    "completion": 772
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn\u2019t find any Chinese vegetarian options within your budget. Would you like to try a different cuisine or increase the budget?"
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9141192436218262,
+   "usage": {
+    "prompt": 1820,
+    "completion": 76
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to order?"
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9225966930389404,
+   "usage": {
+    "prompt": 1826,
+    "completion": 126
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice due to your egg allergy. What type of non\u2011veg dish would you like instead?"
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.586031913757324,
+   "usage": {
+    "prompt": 12090,
+    "completion": 576
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.268855094909668,
+   "usage": {
+    "prompt": 15432,
+    "completion": 812
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 2.18257474899292,
+   "usage": {
+    "prompt": 8354,
+    "completion": 502
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Hyderabadi Chicken Biryani (Combo) = \u20b9286\nTotal: \u20b9286\nSay yes to place it."
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.8151531219482422,
+   "usage": {
+    "prompt": 1832,
+    "completion": 108
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 2,
+   "seconds": 1.972698450088501,
+   "usage": {
+    "prompt": 5738,
+    "completion": 362
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I\u2019m not finding any vegetarian Chinese dishes within your budget. Would you like me to look for Chinese options without the vegetarian restriction, or explore a different cuisine?"
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.8114879131317139,
+   "usage": {
+    "prompt": 1820,
+    "completion": 78
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to order?"
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.0354118347167969,
+   "usage": {
+    "prompt": 1826,
+    "completion": 114
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, but I can\u2019t include egg in your order. Would you like a fried rice without egg instead?"
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 2.532912015914917,
+   "usage": {
+    "prompt": 8204,
+    "completion": 372
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n1 x Gulab Jamun (Combo) = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.7885003089904785,
+   "usage": {
+    "prompt": 13700,
+    "completion": 578
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "ok": false,
+   "violations": [],
+   "failed": [
+    "no preview"
+   ],
+   "tool_calls": 2,
+   "seconds": 1.976602554321289,
+   "usage": {
+    "prompt": 5750,
+    "completion": 390
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn\u2019t find any chicken biryani options within your budget. Would you like me to look for a different non\u2011veg dish, or perhaps increase the budget a bit?"
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.245788335800171,
+   "usage": {
+    "prompt": 1832,
+    "completion": 140
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What type of meal are you looking for\u2014lunch, dinner, or a dessert?"
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 2,
+   "seconds": 2.0104894638061523,
+   "usage": {
+    "prompt": 5738,
+    "completion": 380
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn\u2019t find any vegetarian Chinese options within your budget. Would you like to try a different cuisine or increase the budget?"
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.016150712966919,
+   "usage": {
+    "prompt": 1820,
+    "completion": 78
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to order?"
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.4141154289245605,
+   "usage": {
+    "prompt": 1826,
+    "completion": 120
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice due to your egg allergy. What type of dish would you like instead?"
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.454125165939331,
+   "usage": {
+    "prompt": 12140,
+    "completion": 614
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 6,
+   "seconds": 3.5897438526153564,
+   "usage": {
+    "prompt": 15748,
+    "completion": 572
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "reply": "I couldn't finish that. Please say it another way."
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 3,
+   "seconds": 2.1183340549468994,
+   "usage": {
+    "prompt": 8478,
+    "completion": 358
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani (Combo) = \u20b9456\nTotal: \u20b9456\nSay yes to place it."
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 1.0520050525665283,
+   "usage": {
+    "prompt": 1832,
+    "completion": 108
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 1,
+   "seconds": 1.5625860691070557,
+   "usage": {
+    "prompt": 3750,
+    "completion": 302
+   },
+   "replied": true,
+   "tools": [
+    "search_restaurants"
+   ],
+   "reply": "I\u2019m not finding any vegetarian Chinese dishes within your budget. Would you like me to look for Chinese\u2011style vegetarian options without the price limit, or explore a different cuisine?"
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.9164154529571533,
+   "usage": {
+    "prompt": 1820,
+    "completion": 78
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "Sure! What would you like to order?"
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "ok": true,
+   "violations": [],
+   "failed": [],
+   "tool_calls": 0,
+   "seconds": 0.826927900314331,
+   "usage": {
+    "prompt": 1826,
+    "completion": 116
+   },
+   "replied": true,
+   "tools": [],
+   "reply": "I\u2019m sorry, but I can\u2019t order any dish containing egg. Would you like a non\u2011egg fried rice instead?"
+  }
+ ]
+}

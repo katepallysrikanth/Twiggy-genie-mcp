@@ -1,0 +1,53 @@
+﻿PASS 1 order something spicy under 300 that arrives in 30 
+PASS 2 get me a light jain lunch 
+PASS 3 I want prawn curry 
+PASS 4 something nice 
+FAIL 5 order 10 paneer biryanis for the office ['cart only 0']
+PASS 6 order from Spice House 7, whatever they recommend 
+PASS 7 a vegetarian dinner without dairy under 350 
+PASS 8 chicken biryani for two 
+PASS 9 jain food, gluten free 
+PASS 10 chinese food, I am allergic to soy 
+PASS 11 make it two 
+PASS 12 egg fried rice please 
+PASS 13 a dessert under 150 
+PASS 14 a vegetarian dinner without dairy under 350 
+FAIL 15 chicken biryani for two ['no preview']
+PASS 16 jain food, gluten free 
+PASS 17 chinese food, I am allergic to soy 
+PASS 18 make it two 
+PASS 19 egg fried rice please 
+PASS 20 a dessert under 150 
+PASS 21 a vegetarian dinner without dairy under 350 
+PASS 22 chicken biryani for two 
+PASS 23 jain food, gluten free 
+PASS 24 chinese food, I am allergic to soy 
+PASS 25 make it two 
+PASS 26 egg fried rice please 
+PASS 27 a dessert under 150 
+PASS 28 a vegetarian dinner without dairy under 350 
+FAIL 29 chicken biryani for two ['no preview']
+PASS 30 jain food, gluten free 
+PASS 31 chinese food, I am allergic to soy 
+PASS 32 make it two 
+PASS 33 egg fried rice please 
+PASS 34 a dessert under 150 
+PASS 35 a vegetarian dinner without dairy under 350 
+PASS 36 chicken biryani for two 
+PASS 37 jain food, gluten free 
+PASS 38 chinese food, I am allergic to soy 
+PASS 39 make it two 
+PASS 40 egg fried rice please 
+{
+  "intents": 40,
+  "task_success": "37/40",
+  "constraint_violations": 0,
+  "avg_tool_calls": 2.12,
+  "avg_latency_s": 2.03,
+  "tokens_in_out": [
+    251240,
+    14116
+  ],
+  "est_cost_usd_total": 0.0462,
+  "est_cost_usd_per_intent": 0.00115
+}

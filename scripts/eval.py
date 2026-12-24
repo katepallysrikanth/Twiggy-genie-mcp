@@ -84,6 +84,24 @@ def run_intent(client, intent, retry=True):
             "tools": tools, "reply": text[:300]}
 
 
+def safe_run(client, intent):
+    """A frozen or restarting server fails one intent instead of stopping the run."""
+    last = "unknown"
+    for attempt in range(2):
+        try:
+            return run_intent(client, intent)
+        except httpx.HTTPError as error:
+            last = type(error).__name__
+            print("   request problem:", last, "- waking the server", flush=True)
+            try:
+                client.get("/docs", timeout=180)
+            except httpx.HTTPError:
+                time.sleep(30)
+    return {"id": intent["id"], "text": intent["text"], "ok": False, "violations": [],
+            "failed": [f"request error: {last}"], "tool_calls": 0, "seconds": 0,
+            "usage": {}, "replied": False, "tools": [], "reply": ""}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://127.0.0.1:8000")
@@ -94,11 +112,11 @@ def main():
     intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))
     intents = [i for i in intents if i["id"] >= args.start][:args.limit]
     results = []
-    with httpx.Client(base_url=args.base, timeout=120) as client:
+    with httpx.Client(base_url=args.base, timeout=180) as client:
         client.get("/docs")  # wake a sleeping host
         try:
             for intent in intents:
-                result = run_intent(client, intent)
+                result = safe_run(client, intent)
                 results.append(result)
                 print(("PASS" if result["ok"] else "FAIL"), result["id"], result["text"][:50],
                       result["violations"] or result["failed"] or "", flush=True)
