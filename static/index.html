@@ -36,6 +36,9 @@ main{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:14px;padding:14px;max-
 #chatform{display:flex;gap:6px;margin-top:8px}#msg{flex:1}
 .qty{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:8px 0}
 .qty button{padding:2px 9px}
+#profile select,#profile input[type=number]{width:100%;margin:3px 0}
+.chk{display:inline-block;margin:2px 8px 2px 0;font-size:13px}#pMsg{font-size:12px;margin-top:6px}
+.side{display:flex;flex-direction:column;gap:14px}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:12px}
 </style>
 <header><h1>🍽️ Twiggy Genie</h1><div id="who" hidden><button class="ghost" id="logout">Log out</button></div></header>
@@ -66,8 +69,17 @@ main{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:14px;padding:14px;max-
 <div id="log"></div>
 <form id="chatform"><input id="msg" placeholder="Spicy veg under 300" autocomplete="off"><button id="send">Send</button></form>
 </section>
+<div class="side">
+<section class="panel" id="profile"><h2>My Profile</h2>
+<label>Diet<select id="pDiet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select></label>
+<label>City<select id="pCity"><option>Hyderabad</option><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Chennai</option><option>Pune</option></select></label>
+<div>Allergens<div id="pAllergens"></div></div>
+<label>Budget ₹<input id="pBudget" type="number" min="1"></label>
+<button id="pSave" style="width:100%;margin-top:6px">Save Profile</button><div id="pMsg"></div>
+</section>
 <section class="panel"><h2>Your cart</h2><div id="cart"></div>
 <button id="checkout" style="width:100%">Checkout with Genie</button></section>
+</div>
 </main>
 <div id="toast" hidden></div>
 
@@ -78,7 +90,7 @@ const EMOJI={'Biryani':'🍛','South Indian':'🥘','Chinese':'🥡','Desserts':
 const gradient=c=>{let n=0;for(const ch of c)n+=ch.charCodeAt(0);const a=n*37%360;return `linear-gradient(135deg,hsl(${a} 85% 82%),hsl(${(a+50)%360} 85% 70%))`};
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2800)}
 function logout(){token=sessionStorage.token='';show()}
-function show(){$('#auth').hidden=!!token;$('#app').hidden=!token;$('#who').hidden=!token;if(token){cart();restaurants()}}
+function show(){$('#auth').hidden=!!token;$('#app').hidden=!token;$('#who').hidden=!token;if(token){cart();restaurants();loadProfile()}}
 async function api(path,opt={}){const r=await fetch(path,{method:opt.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
 if(r.status==401&&token){logout();throw new Error('Please log in again')}const j=await r.json();if(!r.ok)throw new Error(typeof j.detail=='string'?j.detail:JSON.stringify(j.detail));return j}
 async function auth(path,body){try{const j=await api(path,{method:'POST',body});token=sessionStorage.token=j.token;show()}catch(e){toast(e.message)}}
@@ -128,10 +140,22 @@ async function send(message){if($('#send').disabled)return;$('#send').disabled=t
  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({message})});
   const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
   for(;;){const{value,done}=await reader.read();if(done)break;buf+=value;const parts=buf.split('\n\n');buf=parts.pop();
-   for(const p of parts){const ev=JSON.parse(p.slice(6));if(ev.type=='tool'){say('tool','🔧 '+ev.name+' '+JSON.stringify(ev.args||{})+(ev.ok===false?' ✗':''));bubble=null;cart()}else{bubble=bubble||say('bot','');bubble.textContent+=ev.text}}}
+   for(const p of parts){const ev=JSON.parse(p.slice(6));if(ev.type=='tool'){say('tool','🔧 '+ev.name+' '+JSON.stringify(ev.args||{})+(ev.ok===false?' ✗':''));bubble=null;cart()}else{bubble=bubble||say('bot','');bubble.raw=(bubble.raw||'')+ev.text;bubble.textContent=bubble.raw.replace(/\*\*/g,'')}}}
  }catch(e){say('tool','Request failed')}
  $('#send').disabled=false;cart()}
 $('#chatform').onsubmit=e=>{e.preventDefault();const m=$('#msg').value.trim();if(m){$('#msg').value='';send(m)}};
 $('#checkout').onclick=()=>send('Preview my cart');
+const ALLERGENS=['dairy','gluten','soy','peanut','tree_nut','egg','shellfish'];let myAddress='';
+$('#pAllergens').replaceChildren(...ALLERGENS.map(a=>h('label',{class:'chk'},h('input',{type:'checkbox',value:a}),' '+a)));
+async function loadProfile(){try{const p=await api('/api/profile');myAddress=p.address||'';$('#pDiet').value=p.diet;$('#pCity').value=p.city;$('#pBudget').value=p.budget;
+ document.querySelectorAll('#pAllergens input').forEach(i=>i.checked=p.allergens.includes(i.value))}catch(e){}}
+$('#pSave').onclick=async()=>{
+ const body={diet:$('#pDiet').value,city:$('#pCity').value,budget:+$('#pBudget').value,address:myAddress,
+  allergens:[...document.querySelectorAll('#pAllergens input:checked')].map(i=>i.value)};
+ try{await api('/api/profile',{method:'PUT',body});
+  $('#pMsg').textContent='Profile updated. Search again.';toast('Profile updated. Search again.');
+  $('#back').hidden=true;$('#filters').hidden=false;$('#browseTitle').textContent='Restaurants near you';
+  $('#browse').className='';$('#browse').replaceChildren(h('p',{},'Profile updated. Search again.'));cart();
+ }catch(e){$('#pMsg').textContent=e.message;toast(e.message)}};
 show();
 </script>
