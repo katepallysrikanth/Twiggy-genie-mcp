@@ -130,7 +130,7 @@ async function menu(id){
 
 async function add(dish_id,quantity){try{await api('/api/cart',{method:'POST',body:{dish_id,quantity}});cart();if(quantity>0)toast('Added to cart')}catch(e){toast(e.message)}}
 async function cart(){try{const c=await api('/api/cart');
- $('#cart').replaceChildren(...(c.items.length?c.items.map(i=>h('div',{class:'qty'},h('span',{},i.name),
+ $('#cart').replaceChildren(...(c.items.length?c.items.map(i=>h('div',{class:'qty'},h('span',{},i.name,h('div',{class:'meta'},i.restaurant_name)),
   h('span',{},h('button',{class:'ghost',onclick:()=>add(i.dish_id,-1)},'−'),' '+i.quantity+' ',h('button',{class:'ghost',onclick:()=>add(i.dish_id,1)},'+')),h('b',{},'₹'+i.line_total))):[h('p',{},'Your cart is empty.')]),
   h('h3',{},'Total ₹'+c.total),...(c.over_budget?[h('div',{class:'meta'},'Above your budget')]:[]));
  $('#checkout').hidden=!c.items.length}catch(e){}}

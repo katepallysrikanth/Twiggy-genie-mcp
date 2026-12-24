@@ -29,7 +29,9 @@ def cart_rows(db, user):
 
 def view_cart(db, user: User) -> dict:
     rows = cart_rows(db, user)
-    items = [{"dish_id": d.id, "name": d.name, "price": d.price, "quantity": c.quantity,
+    items = [{"dish_id": d.id, "name": d.name,
+              "restaurant_name": db.get(Restaurant, d.restaurant_id).name,
+              "price": d.price, "quantity": c.quantity,
               "line_total": d.price * c.quantity} for c, d in rows]
     total = sum(i["line_total"] for i in items)
     return {"restaurant_id": rows[0][1].restaurant_id if rows else None,

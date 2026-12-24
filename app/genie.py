@@ -121,7 +121,7 @@ async def call_tool(mcp, name, args):
 
 
 def preview_text(p):
-    lines = [f"{i['quantity']} x {i['name']} = ₹{i['line_total']}" for i in p["items"]]
+    lines = [f"{i['quantity']} x {i['name']} from {i['restaurant_name']} = ₹{i['line_total']}" for i in p["items"]]
     note = " (above your usual budget)" if p["over_budget"] else ""
     return "Your order:\n" + "\n".join(lines) + f"\nTotal: ₹{p['total']}{note}\nSay yes to place it."
 

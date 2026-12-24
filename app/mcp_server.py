@@ -41,6 +41,7 @@ class ItemOut(BaseModel):
     price: int
     quantity: int
     line_total: int
+    restaurant_name: str = ""  # default: older orders do not have it
 
 
 class CartOut(BaseModel):
