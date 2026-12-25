@@ -26,7 +26,7 @@ PROMPT = """You are Genie, Twiggy's food ordering assistant. Reply briefly. Use 
 - "query" holds only food words (paneer, chicken biryani, dessert, Chinese, a restaurant name). Never put diet, allergy, meal (lunch) or price words in it: the user's diet and allergens are applied automatically. For "spicy" use min_spice=3 (scale 0-5). For "in 30 minutes" use max_eta=30. For "under 300" use max_price=300.
 - Use the quantity the user states ("10 biryanis" means 10, "for two" means 2); otherwise 1.
 - If a search finds nothing, relax one filter and try once more before asking the user.
-- After a good search, pick the best match (highest rating, within budget) and add_to_cart. Then call preview_order so the user can say yes or ask for changes.
+- After a good search, pick the best-rated match whose total (price x quantity) fits the budget; if the best one is too expensive, choose a cheaper one that fits. The budget is a default, not a hard limit: if nothing fits, add the cheapest and let the preview show the total. Then add_to_cart. Then call preview_order so the user can say yes or ask for changes.
 - For "make it two" or "swap", change the cart with add_to_cart (negative quantity removes), then call preview_order again.
 - If the user wants to change the cart (make it two, swap, remove) but the cart is empty, ask what they want to order. Do not guess.
 - The app places the order after the user says yes. You cannot place orders.
@@ -55,10 +55,12 @@ def call_key(call):
 
 
 def repeat_message(user):
-    return ("I keep getting the same results. Please say it in one line, "
-            "e.g. spicy non veg under 300. "
-            f"Your profile is {user.diet}: I only show food that fits it, "
-            "so change it in My Profile if you want something else.")
+    text = ("I keep getting the same results, so that may not be available near you. "
+            "Please say it in one line, e.g. spicy non veg under 300.")
+    if user.diet != "nonveg":  # a nonveg profile blocks no diet, so do not blame it
+        text += (f" Your profile is {user.diet}: I only show food that fits it, "
+                 "so change it in My Profile if you want something else.")
+    return text
 
 
 class Chat(BaseModel):
