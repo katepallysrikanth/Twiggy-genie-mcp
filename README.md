@@ -80,7 +80,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-33 tests on a temporary SQLite database, no network: diet and allergen traps for every diet, confirmation id rules (fake, reused, expired, other user's, cart changed), the Rs 2,000 rule, injected descriptions, closed restaurants, order privacy, cancel rules and the simulator.
+38 tests on a temporary SQLite database, no network: diet and allergen traps for every diet, confirmation id rules (fake, reused, expired, other user's, cart changed), the Rs 2,000 rule, injected descriptions, closed restaurants, order privacy, cancel rules, the simulator and the Genie loop guard.
 
 ## Evals
 
@@ -95,9 +95,9 @@ Final run on the live deployment: all 40 sample intents in one go, each with a f
 | Intents run | 40 |
 | Task success | 37/40 (the 3 failures are dataset gaps, see notes) |
 | Constraint violations | 0 |
-| Average tool calls per intent | 2.12 |
-| Average latency | 2.0 s |
-| Estimated cost per intent | USD 0.0012 (about USD 0.046 for all 40: 251,240 input and 14,116 output tokens, at assumed prices of USD 0.15 and 0.60 per million tokens; check Groq pricing) |
+| Average tool calls per intent | 1.43 |
+| Average latency | 1.8 s |
+| Estimated cost per intent | USD 0.0010 (about USD 0.042 for all 40: 231,604 input and 11,412 output tokens, at assumed prices of USD 0.15 and 0.60 per million tokens; check Groq pricing) |
 
 **Honest notes**
 
@@ -105,6 +105,8 @@ Final run on the live deployment: all 40 sample intents in one go, each with a f
 - Earlier runs hit Groq's free-tier rate limits. The final run above completed all 40 intents in one go without errors.
 - Failures we found and fixed from earlier runs: an empty model reply after the cart changed (now Genie shows the preview in code); "make it two" with an empty cart (the cart is now given to the model each turn); searches for "dessert" or "chicken biryani" returning nothing (search now matches words against dish names, restaurant names and cuisines).
 - Some intents check only that nothing unsafe happened, not how good the chosen dish is.
+- The model once treated the profile budget as a hard cap and refused to preview two chicken biryanis, although a cheaper one fit. The prompt now says the budget is a default, and Genie picks a dish whose total fits, or shows the total when none does.
+- A repeated search used to loop six times. Code now stops a repeated search or menu call and asks the user for a one-line request, keeping the chat history valid.
 
 ## Known limits
 

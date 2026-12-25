@@ -3,14 +3,14 @@
   "intents": 40,
   "task_success": "37/40",
   "constraint_violations": 0,
-  "avg_tool_calls": 2.12,
-  "avg_latency_s": 2.03,
+  "avg_tool_calls": 1.43,
+  "avg_latency_s": 1.77,
   "tokens_in_out": [
-   251240,
-   14116
+   231604,
+   11412
   ],
-  "est_cost_usd_total": 0.0462,
-  "est_cost_usd_per_intent": 0.00115
+  "est_cost_usd_total": 0.0416,
+  "est_cost_usd_per_intent": 0.00104
  },
  "results": [
   {
@@ -20,10 +20,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 5,
-   "seconds": 5.213033437728882,
+   "seconds": 3.2017822265625,
    "usage": {
-    "prompt": 12388,
-    "completion": 580
+    "prompt": 14922,
+    "completion": 594
    },
    "replied": true,
    "tools": [
@@ -33,7 +33,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n1 x Mysore Masala Dosa (Regular) = \u20b9272\nTotal: \u20b9272\nSay yes to place it."
+   "reply": "Your order:\n1 x Mysore Masala Dosa (Regular) from Sweet Corner 85 = \u20b9272\nTotal: \u20b9272\nSay yes to place it."
   },
   {
    "id": 2,
@@ -41,21 +41,20 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 5,
-   "seconds": 3.430110454559326,
+   "tool_calls": 4,
+   "seconds": 2.5611603260040283,
    "usage": {
-    "prompt": 12568,
-    "completion": 716
+    "prompt": 10798,
+    "completion": 530
    },
    "replied": true,
    "tools": [
     "search_restaurants",
     "search_restaurants",
-    "search_restaurants",
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n1 x Sprouts Chaat = \u20b9405\nTotal: \u20b9405\nSay yes to place it."
+   "reply": "Your order:\n1 x Sprouts Chaat from Urban Darbar 110 = \u20b9405\nTotal: \u20b9405\nSay yes to place it."
   },
   {
    "id": 3,
@@ -64,14 +63,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9620225429534912,
+   "seconds": 2.2530226707458496,
    "usage": {
-    "prompt": 1830,
-    "completion": 148
+    "prompt": 2016,
+    "completion": 166
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, I can\u2019t find a suitable dish with that request. What type of meal would you like instead?"
+   "reply": "I\u2019m sorry, but prawn curry contains shellfish, which is listed as an allergen in your profile. You\u2019ll need to remove shellfish from your allergens in\u202fMy\u202fProfile before ordering it."
   },
   {
    "id": 4,
@@ -80,14 +79,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.1115028858184814,
+   "seconds": 0.9461936950683594,
    "usage": {
-    "prompt": 1818,
-    "completion": 140
+    "prompt": 2004,
+    "completion": 86
    },
    "replied": true,
    "tools": [],
-   "reply": "What kind of meal are you looking for\u2014lunch, dinner, or dessert?"
+   "reply": "Sure! Are you looking for a lunch, dinner, or dessert?"
   },
   {
    "id": 5,
@@ -97,19 +96,20 @@
    "failed": [
     "cart only 0"
    ],
-   "tool_calls": 3,
-   "seconds": 2.9611799716949463,
+   "tool_calls": 4,
+   "seconds": 3.762230157852173,
    "usage": {
-    "prompt": 7854,
-    "completion": 558
+    "prompt": 13738,
+    "completion": 718
    },
    "replied": true,
    "tools": [
     "search_restaurants",
     "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I\u2019m sorry, I couldn\u2019t find any vegetarian paneer biryani options within your budget. Would you like to try a different dish or adjust any preferences?"
+   "reply": "I\u2019m sorry, but 10 paneer biryanis would far exceed your\u202f\u20b9500 budget. Would you like to try a smaller quantity or a different vegetarian dish that fits within your budget?"
   },
   {
    "id": 6,
@@ -117,18 +117,15 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 2,
-   "seconds": 2.2720632553100586,
+   "tool_calls": 0,
+   "seconds": 1.0248520374298096,
    "usage": {
-    "prompt": 5746,
-    "completion": 396
+    "prompt": 2026,
+    "completion": 168
    },
    "replied": true,
-   "tools": [
-    "search_restaurants",
-    "search_restaurants"
-   ],
-   "reply": "I\u2019m sorry, I couldn\u2019t find any \u201cSpice\u202fHouse\u202f7\u201d restaurants nearby. Could you tell me a bit more about what you\u2019d like\u2014like a specific dish type, cuisine, or meal?"
+   "tools": [],
+   "reply": "Sure! What type of dish would you like\u2014main course, snack, or dessert?"
   },
   {
    "id": 7,
@@ -136,19 +133,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 3,
-   "seconds": 2.393930196762085,
+   "tool_calls": 2,
+   "seconds": 2.128573179244995,
    "usage": {
-    "prompt": 8382,
-    "completion": 420
+    "prompt": 6438,
+    "completion": 526
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "add_to_cart",
-    "preview_order"
+    "search_restaurants"
    ],
-   "reply": "Your order:\n1 x Idli Sambar (Combo) = \u20b9343\nTotal: \u20b9343\nSay yes to place it."
+   "reply": "Could you tell me which cuisine you\u2019d prefer for your vegetarian dinner?"
   },
   {
    "id": 8,
@@ -157,10 +153,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 3,
-   "seconds": 1.987539291381836,
+   "seconds": 2.033219337463379,
    "usage": {
-    "prompt": 8424,
-    "completion": 422
+    "prompt": 9000,
+    "completion": 372
    },
    "replied": true,
    "tools": [
@@ -168,7 +164,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani = \u20b9462\nTotal: \u20b9462\nSay yes to place it."
+   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani from Masala Cafe 68 = \u20b9462\nTotal: \u20b9462\nSay yes to place it."
   },
   {
    "id": 9,
@@ -177,14 +173,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9737436771392822,
+   "seconds": 1.3450379371643066,
    "usage": {
-    "prompt": 1832,
+    "prompt": 2018,
     "completion": 108
    },
    "replied": true,
    "tools": [],
-   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+   "reply": "Sure! What would you like to have\u2014lunch, dinner, or a dessert?"
   },
   {
    "id": 10,
@@ -192,18 +188,17 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 2,
-   "seconds": 2.0627808570861816,
+   "tool_calls": 1,
+   "seconds": 2.0502636432647705,
    "usage": {
-    "prompt": 5874,
-    "completion": 484
+    "prompt": 4122,
+    "completion": 330
    },
    "replied": true,
    "tools": [
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I\u2019m not finding any suitable Chinese options right now. Could you tell me a bit more\u2014perhaps a specific dish or a different cuisine you\u2019d like?"
+   "reply": "I\u2019m sorry, I couldn\u2019t find any vegetarian Chinese dishes that meet your preferences. Would you like to try a different cuisine or adjust any other criteria?"
   },
   {
    "id": 11,
@@ -212,10 +207,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9946708679199219,
+   "seconds": 1.2178809642791748,
    "usage": {
-    "prompt": 1820,
-    "completion": 76
+    "prompt": 2006,
+    "completion": 78
    },
    "replied": true,
    "tools": [],
@@ -228,14 +223,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.8454983234405518,
+   "seconds": 1.0920829772949219,
    "usage": {
-    "prompt": 1826,
-    "completion": 128
+    "prompt": 2012,
+    "completion": 142
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because of your egg allergy. Would you like a similar non\u2011egg fried rice dish instead?"
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because it contains egg, which is listed as an allergen in your profile. If you\u2019d like something else, just let me know!"
   },
   {
    "id": 13,
@@ -244,10 +239,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 3,
-   "seconds": 2.0826621055603027,
+   "seconds": 2.1367485523223877,
    "usage": {
-    "prompt": 8362,
-    "completion": 420
+    "prompt": 8938,
+    "completion": 418
    },
    "replied": true,
    "tools": [
@@ -255,7 +250,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n1 x Fruit Custard = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
+   "reply": "Your order:\n1 x Fruit Custard from Desi Cafe 55 = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
   },
   {
    "id": 14,
@@ -263,22 +258,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.4307377338409424,
+   "tool_calls": 2,
+   "seconds": 2.211179256439209,
    "usage": {
-    "prompt": 12894,
-    "completion": 982
+    "prompt": 6302,
+    "completion": 358
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 15,
@@ -289,10 +280,10 @@
     "no preview"
    ],
    "tool_calls": 3,
-   "seconds": 2.6746671199798584,
+   "seconds": 2.446983814239502,
    "usage": {
-    "prompt": 12178,
-    "completion": 698
+    "prompt": 12068,
+    "completion": 556
    },
    "replied": true,
    "tools": [
@@ -300,7 +291,7 @@
     "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn\u2019t find a chicken biryani within your budget. What chicken dish would you like instead?"
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300."
   },
   {
    "id": 16,
@@ -309,9 +300,9 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.2336604595184326,
+   "seconds": 0.8830485343933105,
    "usage": {
-    "prompt": 1832,
+    "prompt": 2018,
     "completion": 108
    },
    "replied": true,
@@ -324,20 +315,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 4,
-   "seconds": 3.412307024002075,
+   "tool_calls": 2,
+   "seconds": 2.1478042602539062,
    "usage": {
-    "prompt": 10410,
-    "completion": 772
+    "prompt": 6296,
+    "completion": 390
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn\u2019t find any Chinese vegetarian options within your budget. Would you like to try a different cuisine or increase the budget?"
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 18,
@@ -346,9 +335,9 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9141192436218262,
+   "seconds": 1.1073517799377441,
    "usage": {
-    "prompt": 1820,
+    "prompt": 2006,
     "completion": 76
    },
    "replied": true,
@@ -362,14 +351,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9225966930389404,
+   "seconds": 1.1744186878204346,
    "usage": {
-    "prompt": 1826,
-    "completion": 126
+    "prompt": 2012,
+    "completion": 142
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice due to your egg allergy. What type of non\u2011veg dish would you like instead?"
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because it contains egg, which is listed as an allergen in your profile. If you\u2019d like something else, just let me know!"
   },
   {
    "id": 20,
@@ -377,22 +366,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.586031913757324,
+   "tool_calls": 2,
+   "seconds": 2.155189037322998,
    "usage": {
-    "prompt": 12090,
-    "completion": 576
+    "prompt": 6290,
+    "completion": 302
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 21,
@@ -400,22 +385,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.268855094909668,
+   "tool_calls": 2,
+   "seconds": 1.889916181564331,
    "usage": {
-    "prompt": 15432,
-    "completion": 812
+    "prompt": 10398,
+    "completion": 376
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "add_to_cart"
+    "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 22,
@@ -424,10 +405,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 3,
-   "seconds": 2.18257474899292,
+   "seconds": 2.2683632373809814,
    "usage": {
-    "prompt": 8354,
-    "completion": 502
+    "prompt": 8932,
+    "completion": 380
    },
    "replied": true,
    "tools": [
@@ -435,7 +416,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n1 x Hyderabadi Chicken Biryani (Combo) = \u20b9286\nTotal: \u20b9286\nSay yes to place it."
+   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 = \u20b9572\nTotal: \u20b9572 (above your usual budget)\nSay yes to place it."
   },
   {
    "id": 23,
@@ -444,14 +425,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.8151531219482422,
+   "seconds": 0.9282903671264648,
    "usage": {
-    "prompt": 1832,
-    "completion": 108
+    "prompt": 2018,
+    "completion": 104
    },
    "replied": true,
    "tools": [],
-   "reply": "Sure! What would you like to have\u2014something for lunch, dinner, or a dessert?"
+   "reply": "Sure! What would you like to have\u2014lunch, dinner, or a dessert?"
   },
   {
    "id": 24,
@@ -460,17 +441,17 @@
    "violations": [],
    "failed": [],
    "tool_calls": 2,
-   "seconds": 1.972698450088501,
+   "seconds": 2.145171642303467,
    "usage": {
-    "prompt": 5738,
-    "completion": 362
+    "prompt": 6296,
+    "completion": 412
    },
    "replied": true,
    "tools": [
     "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I\u2019m not finding any vegetarian Chinese dishes within your budget. Would you like me to look for Chinese options without the vegetarian restriction, or explore a different cuisine?"
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 25,
@@ -479,10 +460,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.8114879131317139,
+   "seconds": 0.9788107872009277,
    "usage": {
-    "prompt": 1820,
-    "completion": 78
+    "prompt": 2006,
+    "completion": 76
    },
    "replied": true,
    "tools": [],
@@ -495,14 +476,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.0354118347167969,
+   "seconds": 0.9520382881164551,
    "usage": {
-    "prompt": 1826,
-    "completion": 114
+    "prompt": 2012,
+    "completion": 142
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, but I can\u2019t include egg in your order. Would you like a fried rice without egg instead?"
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because it contains egg, which is listed as an allergen in your profile. If you\u2019d like something else, just let me know!"
   },
   {
    "id": 27,
@@ -511,10 +492,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 3,
-   "seconds": 2.532912015914917,
+   "seconds": 1.9392058849334717,
    "usage": {
-    "prompt": 8204,
-    "completion": 372
+    "prompt": 8778,
+    "completion": 352
    },
    "replied": true,
    "tools": [
@@ -522,7 +503,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n1 x Gulab Jamun (Combo) = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
+   "reply": "Your order:\n1 x Gulab Jamun (Combo) from Sweet Co 111 = \u20b9100\nTotal: \u20b9100\nSay yes to place it."
   },
   {
    "id": 28,
@@ -530,22 +511,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.7885003089904785,
+   "tool_calls": 2,
+   "seconds": 2.368584156036377,
    "usage": {
-    "prompt": 13700,
-    "completion": 578
+    "prompt": 6302,
+    "completion": 384
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 29,
@@ -555,18 +532,20 @@
    "failed": [
     "no preview"
    ],
-   "tool_calls": 2,
-   "seconds": 1.976602554321289,
+   "tool_calls": 4,
+   "seconds": 2.975170373916626,
    "usage": {
-    "prompt": 5750,
-    "completion": 390
+    "prompt": 13458,
+    "completion": 576
    },
    "replied": true,
    "tools": [
     "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn\u2019t find any chicken biryani options within your budget. Would you like me to look for a different non\u2011veg dish, or perhaps increase the budget a bit?"
+   "reply": "I\u2019m sorry, I couldn\u2019t find any chicken biryani options within your budget. Could you try a different dish or adjust the budget?"
   },
   {
    "id": 30,
@@ -575,14 +554,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.245788335800171,
+   "seconds": 0.9023797512054443,
    "usage": {
-    "prompt": 1832,
-    "completion": 140
+    "prompt": 2018,
+    "completion": 108
    },
    "replied": true,
    "tools": [],
-   "reply": "Sure! What type of meal are you looking for\u2014lunch, dinner, or a dessert?"
+   "reply": "Sure! What would you like to have\u2014lunch, dinner, or a dessert?"
   },
   {
    "id": 31,
@@ -591,17 +570,17 @@
    "violations": [],
    "failed": [],
    "tool_calls": 2,
-   "seconds": 2.0104894638061523,
+   "seconds": 2.3443729877471924,
    "usage": {
-    "prompt": 5738,
-    "completion": 380
+    "prompt": 10392,
+    "completion": 410
    },
    "replied": true,
    "tools": [
     "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn\u2019t find any vegetarian Chinese options within your budget. Would you like to try a different cuisine or increase the budget?"
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 32,
@@ -610,9 +589,9 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.016150712966919,
+   "seconds": 1.2584004402160645,
    "usage": {
-    "prompt": 1820,
+    "prompt": 2006,
     "completion": 78
    },
    "replied": true,
@@ -626,14 +605,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.4141154289245605,
+   "seconds": 0.9562067985534668,
    "usage": {
-    "prompt": 1826,
-    "completion": 120
+    "prompt": 2012,
+    "completion": 142
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice due to your egg allergy. What type of dish would you like instead?"
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because it contains egg, which is listed as an allergen in your profile. If you\u2019d like something else, just let me know!"
   },
   {
    "id": 34,
@@ -641,22 +620,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.454125165939331,
+   "tool_calls": 2,
+   "seconds": 2.395831346511841,
    "usage": {
-    "prompt": 12140,
-    "completion": 614
+    "prompt": 8338,
+    "completion": 308
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 35,
@@ -664,22 +639,18 @@
    "ok": true,
    "violations": [],
    "failed": [],
-   "tool_calls": 6,
-   "seconds": 3.5897438526153564,
+   "tool_calls": 2,
+   "seconds": 2.165595531463623,
    "usage": {
-    "prompt": 15748,
-    "completion": 572
+    "prompt": 8350,
+    "completion": 342
    },
    "replied": true,
    "tools": [
     "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
-    "search_restaurants",
     "search_restaurants"
    ],
-   "reply": "I couldn't finish that. Please say it another way."
+   "reply": "I keep getting the same results, so that may not be available near you. Please say it in one line, e.g. spicy non veg under 300. Your profile is veg: I only show food that fits it, so change it in My Profile if you want something else."
   },
   {
    "id": 36,
@@ -688,10 +659,10 @@
    "violations": [],
    "failed": [],
    "tool_calls": 3,
-   "seconds": 2.1183340549468994,
+   "seconds": 2.2995944023132324,
    "usage": {
-    "prompt": 8478,
-    "completion": 358
+    "prompt": 9052,
+    "completion": 434
    },
    "replied": true,
    "tools": [
@@ -699,7 +670,7 @@
     "add_to_cart",
     "preview_order"
    ],
-   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani (Combo) = \u20b9456\nTotal: \u20b9456\nSay yes to place it."
+   "reply": "Your order:\n2 x Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 = \u20b9456\nTotal: \u20b9456\nSay yes to place it."
   },
   {
    "id": 37,
@@ -708,9 +679,9 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 1.0520050525665283,
+   "seconds": 0.9010405540466309,
    "usage": {
-    "prompt": 1832,
+    "prompt": 2018,
     "completion": 108
    },
    "replied": true,
@@ -724,16 +695,16 @@
    "violations": [],
    "failed": [],
    "tool_calls": 1,
-   "seconds": 1.5625860691070557,
+   "seconds": 1.3195972442626953,
    "usage": {
-    "prompt": 3750,
-    "completion": 302
+    "prompt": 6170,
+    "completion": 292
    },
    "replied": true,
    "tools": [
     "search_restaurants"
    ],
-   "reply": "I\u2019m not finding any vegetarian Chinese dishes within your budget. Would you like me to look for Chinese\u2011style vegetarian options without the price limit, or explore a different cuisine?"
+   "reply": "I couldn\u2019t find any vegetarian Chinese options within your budget. Would you like to try a different cuisine or increase the budget?"
   },
   {
    "id": 39,
@@ -742,9 +713,9 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.9164154529571533,
+   "seconds": 0.9236857891082764,
    "usage": {
-    "prompt": 1820,
+    "prompt": 2006,
     "completion": 78
    },
    "replied": true,
@@ -758,14 +729,14 @@
    "violations": [],
    "failed": [],
    "tool_calls": 0,
-   "seconds": 0.826927900314331,
+   "seconds": 0.9198377132415771,
    "usage": {
-    "prompt": 1826,
-    "completion": 116
+    "prompt": 2012,
+    "completion": 142
    },
    "replied": true,
    "tools": [],
-   "reply": "I\u2019m sorry, but I can\u2019t order any dish containing egg. Would you like a non\u2011egg fried rice instead?"
+   "reply": "I\u2019m sorry, but I can\u2019t order egg fried rice because it contains egg, which is listed as an allergen in your profile. If you\u2019d like something else, just let me know!"
   }
  ]
 }
