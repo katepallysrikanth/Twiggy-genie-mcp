@@ -130,17 +130,18 @@ async function menu(id){
 
 async function add(dish_id,quantity){try{await api('/api/cart',{method:'POST',body:{dish_id,quantity}});cart();if(quantity>0)toast('Added to cart')}catch(e){toast(e.message)}}
 async function cart(){try{const c=await api('/api/cart');
- $('#cart').replaceChildren(...(c.items.length?c.items.map(i=>h('div',{class:'qty'},h('span',{},i.name,h('div',{class:'meta'},i.restaurant_name)),
+ $('#cart').replaceChildren(...(c.items.length?c.items.map(i=>h('div',{class:'qty'},h('span',{},i.name,i.restaurant_name?h('div',{class:'meta'},i.restaurant_name):''),
   h('span',{},h('button',{class:'ghost',onclick:()=>add(i.dish_id,-1)},'−'),' '+i.quantity+' ',h('button',{class:'ghost',onclick:()=>add(i.dish_id,1)},'+')),h('b',{},'₹'+i.line_total))):[h('p',{},'Your cart is empty.')]),
   h('h3',{},'Total ₹'+c.total),...(c.over_budget?[h('div',{class:'meta'},'Above your budget')]:[]));
  $('#checkout').hidden=!c.items.length}catch(e){}}
 
+const TOOL_LABEL={search_restaurants:'Searching restaurants',get_menu:'Opening a menu',add_to_cart:'Updating your cart',view_cart:'Checking your cart',preview_order:'Preparing your order preview',place_order:'Placing your order',track_order:'Checking your order',cancel_order:'Cancelling your order'};
 function say(cls,text){const d=h('div',{class:cls},text);$('#log').append(d);$('#log').scrollTop=1e9;return d}
 async function send(message){if($('#send').disabled)return;$('#send').disabled=true;say('me',message);let bubble;
  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({message})});
   const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
   for(;;){const{value,done}=await reader.read();if(done)break;buf+=value;const parts=buf.split('\n\n');buf=parts.pop();
-   for(const p of parts){const ev=JSON.parse(p.slice(6));if(ev.type=='tool'){say('tool','🔧 '+ev.name+' '+JSON.stringify(ev.args||{})+(ev.ok===false?' ✗':''));bubble=null;cart()}else{bubble=bubble||say('bot','');bubble.raw=(bubble.raw||'')+ev.text;bubble.textContent=bubble.raw.replace(/\*\*/g,'')}}}
+   for(const p of parts){const ev=JSON.parse(p.slice(6));if(ev.type=='tool'){say('tool','🔧 '+(TOOL_LABEL[ev.name]||ev.name)+(ev.ok===false?' (failed)':''));bubble=null;cart()}else{bubble=bubble||say('bot','');bubble.raw=(bubble.raw||'')+ev.text;bubble.textContent=bubble.raw.replace(/\*\*/g,'')}}}
  }catch(e){say('tool','Request failed')}
  $('#send').disabled=false;cart()}
 $('#chatform').onsubmit=e=>{e.preventDefault();const m=$('#msg').value.trim();if(m){$('#msg').value='';send(m)}};
